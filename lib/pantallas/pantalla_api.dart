@@ -12,6 +12,7 @@ class _PantallaApiState extends State<PantallaApi> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       appBar: AppBar(
         centerTitle: true,
         title: Text(
@@ -24,15 +25,25 @@ class _PantallaApiState extends State<PantallaApi> {
       body: Center(
         child: FutureBuilder(
           future: ApiConexion.apiConexion(),
-          builder: (context, contactos) => ListView.separated(
+          builder: (context, contactos) {
+            if (contactos.connectionState == ConnectionState.waiting) {
+               return const CircularProgressIndicator(); 
+               }
+            return ListView.separated(
             itemBuilder: (context, index) => ListTile(
-              title: Text(contactos.data![index]['nombre']),
-              leading: Image.network(contactos.data![index]['src']),
-              subtitle: Text(contactos.data![index]['correo']),
-            ),
+  leading: Image.network(
+    contactos.data![index]['src'],
+    width: 60,
+    height: 60,
+    fit: BoxFit.cover,
+  ),
+  title: Text(contactos.data![index]['nombre']),
+  subtitle: Text(contactos.data![index]['correo']),
+),
             separatorBuilder: (_, _) => Divider(),
             itemCount: contactos.data!.length,
-          ),
+          );
+          }
         ),
       ),
     );
